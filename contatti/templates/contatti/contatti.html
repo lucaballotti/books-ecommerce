@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block load_css %}
+    <link rel="stylesheet" href="{% static 'contatti/contatti.css' %}">
+{% endblock %}
+
+{% block content %}
+    <div class="contact-info">
+        <h2>Informazioni di contatto</h2>
+        <p><strong>📍 Indirizzo:</strong> Via dei Libri 123, 41121 Modena (MO)</p>
+        <p><strong>📞 Telefono:</strong> +39 059 1234567</p>
+        <p><strong>📧 Email:</strong> info@libreriaballotti.it</p>
+        <p><strong>⏰ Orari:</strong> Lun - Sab: 9:00 - 19:00</p>
+    </div>
+{% endblock %}

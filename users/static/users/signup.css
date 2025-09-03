@@ -1,0 +1,91 @@
+form {
+    background-color: white;
+    padding: 1rem 1.5rem;
+    border-radius: 10px;
+    box-shadow: 0 0 12px rgba(0, 0, 0, 0.08);
+    width: 100%;
+    max-width: 400px;
+    margin: 0 auto 1.5rem auto; 
+}
+
+h1 {
+    text-align: center;
+    margin-bottom: 0.8rem;
+    color: #333;
+    font-size: 1.5rem;
+}
+
+form div {
+    margin-bottom: 0.8rem;
+}
+
+label {
+    font-weight: 600;
+    color: #444;
+    display: block;
+    margin-bottom: 0.2rem;
+    font-size: 0.9rem;
+}
+
+input,
+select {
+    width: 100%;
+    padding: 0.4rem;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    font-size: 0.9rem;
+    transition: border-color 0.2s;
+}
+
+input:focus,
+select:focus {
+    outline: none;
+    border-color: #4a90e2;
+}
+
+button[type="submit"] {
+    width: 100%;
+    padding: 0.5rem;
+    background-color: #4a90e2;
+    color: white;
+    font-size: 0.95rem;
+    font-weight: 600;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+button[type="submit"]:hover {
+    background-color: #357ab8;
+}
+
+.errorlist {
+    color: red;
+    font-size: 0.85rem;
+    margin-top: 0.2rem;
+}
+
+footer {
+    position: fixed;
+    left: 0;
+    bottom: 0;
+    width: 100%;
+    /* altri stili */
+    z-index: 100;
+}
+
+main, .main-content, section {
+    padding-bottom: 150px; /* usa l'altezza del tuo footer */
+    background: transparent;
+}
+
+body {
+  background-image: 
+    linear-gradient(rgba(255, 255, 255, 0.75), rgba(255, 255, 255, 0.75)), 
+    url('/static/homepage/images/book_background.jpg');
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    overflow-y: auto;
+}

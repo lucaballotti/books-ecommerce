@@ -1,0 +1,120 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block load_css %}
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'css/libri.css' %}">
+    <link rel="stylesheet" href="{% static 'catalogo/catalogo.css' %}">
+    <link rel="stylesheet" href="{% static 'miei_annunci/miei_annunci.css' %}">
+{% endblock %}
+
+{% block content %}
+    <h2 class="text-center mb-4">I miei annunci</h2>
+    {% if books %}
+        <div class="row justify-content-center g-4">
+            {% for book in books %}
+                <div class="col-12 col-sm-6 col-md-4 col-lg-3">
+                    <div class="card h-100 shadow-sm">
+                        {% if book.immagine %}
+                            <img src="{{ book.immagine.url }}" class="card-img-top" alt="Copertina di {{ book.titolo }}">
+                        {% else %}
+                            <img src="{% static 'images/default_book_cover.png' %}" class="card-img-top" alt="Nessuna copertina">
+                        {% endif %}
+                        <div class="card-body d-flex flex-column">
+                            <h5 class="card-title fw-bold">{{ book.titolo|default:"Non disponibile" }}</h5>
+                            <p class="card-text mb-1"><strong>Autore:</strong> {{ book.autore|default:"Non disponibile" }}</p>
+                            <p class="card-text mb-1"><strong>Venditore:</strong> {{ book.venditore.username|default:"Non disponibile" }}</p>
+                            <p class="card-text mb-1"><strong>Categoria:</strong> {{ book.categoria|default:"Non disponibile" }}</p>
+                            <p class="card-text mb-1"><strong>Pagine:</strong> {{ book.numero_pagine|default:"Non disponibile" }}</p>
+                            <p class="card-text mb-1"><strong>Descrizione:</strong>{% if book.descrizione %}
+                                <span class="descrizione-corta d-block">{{ book.descrizione|slice:":70" }}{% if book.descrizione|length > 30 %}...{% endif %}</span>{% if book.descrizione|length > 30 %}
+                                <span class="descrizione-completa d-none">{{ book.descrizione|linebreaksbr }}</span>
+                                <a href="#" class="leggi-di-piu" onclick="toggleDescrizione(this); return false;">Leggi di più</a>
+                                {% endif %}{% else %} Non disponibile{% endif %}
+                            </p>
+                            <div class="mt-auto">
+                                <div class="valutazione text-center mb-2">
+                                    {% with media_val=book.get_media_valutazioni %}
+                                        {% for i in "12345" %}
+                                            {% if forloop.counter <= media_val %}
+                                                <span class="star filled">&#9733;</span>
+                                            {% else %}
+                                                <span class="star">&#9733;</span>
+                                            {% endif %}
+                                        {% endfor %}
+                                        <div class="small text-muted mt-1">
+                                            {{ media_val|floatformat:1 }}/5 ({{ book.numero_recensioni }} recensioni)
+                                        </div>
+                                    {% endwith %}
+                                </div>
+                                <!-- Pulsante per visualizzare recensioni -->
+                                <div class="text-center mb-2">
+                                    <a href="{% url 'visualizza_recensioni' book.id %}" class="btn btn-outline-info btn-sm">
+                                        <i class="fas fa-eye me-1"></i>Visualizza recensioni
+                                    </a>
+                                </div>
+                                <div class="centra-quantita">
+                                    <div class="quantita-wrapper ms-2 d-flex align-items-center" style="gap: 0.5em;">
+                                        <span class="me-2 fw-bold" style="min-width:60px;">Quantità</span>
+                                        <button type="button" class="btn quantita-minus" style="margin:0 2px;" onclick="modificaQuantita({{ book.id }}, -1)">-</button>
+                                        <span class="quantita-numero mx-2" id="quantita-numero-{{ book.id }}">
+                                            {{ book.quantita }}
+                                        </span>
+                                        <button type="button" class="btn quantita-plus" style="margin:0 2px;" onclick="modificaQuantita({{ book.id }}, 1)">+</button>
+                                    </div>
+                                </div>
+                                <div class="card-prezzo-elimina">
+                                    <span class="card-text prezzo mb-0">
+                                        <p class="card-text prezzo"><strong>Prezzo:</strong> {% if book.prezzo %}€ {{ book.prezzo }}{% else %}Non disponibile{% endif %}</p>
+                                    </span>
+                                    <form action="{% url 'elimina_annuncio' book.id %}" method="post" style="display:inline;">
+                                        {% csrf_token %}
+                                        <button type="submit" class="btn btn-danger btn-sm ms-2">Elimina</button>
+                                    </form>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+    {% else %}
+        <p>Non hai ancora inserito nessun libro in vendita.</p>
+    {% endif %}
+
+    <script>
+    function toggleDescrizione(link) {
+        const card = link.closest('.card');
+        const corta = card.querySelector('.descrizione-corta');
+        const completa = card.querySelector('.descrizione-completa');
+        if (completa.classList.contains('d-none')) {
+            corta.classList.add('d-none');
+            completa.classList.remove('d-none');
+            link.textContent = "Mostra meno";
+        } else {
+            corta.classList.remove('d-none');
+            completa.classList.add('d-none');
+            link.textContent = "Leggi di più";
+        }
+    }
+
+    function modificaQuantita(bookId, delta) {
+        const span = document.getElementById('quantita-numero-' + bookId);
+        fetch("{% url 'aggiorna_quantita' 0 %}".replace('0', bookId), {
+            method: "POST",
+            headers: {
+                "X-CSRFToken": "{{ csrf_token }}",
+                "X-Requested-With": "XMLHttpRequest",
+                "Content-Type": "application/x-www-form-urlencoded"
+            },
+            body: "delta=" + delta
+        })
+        .then(response => response.json())
+        .then(data => {
+            if (data.quantita !== undefined) {
+                span.textContent = data.quantita;
+            }
+        });
+    }
+    </script>
+{% endblock %}

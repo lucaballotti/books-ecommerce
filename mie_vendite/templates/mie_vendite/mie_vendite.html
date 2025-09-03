@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block load_css %}
+    <link rel="stylesheet" href="{% static 'acquisti/acquisti.css' %}">
+    <link rel="stylesheet" href="{% static 'mie_vendite/mie_vendite.css' %}">
+{% endblock %}
+
+{% block content %}
+    <h2>Le mie vendite</h2>
+    <div class="container mt-5">
+        <table class="table" id="tabella-carrello">
+            <thead>
+                <tr>
+                    <th>Titolo</th>
+                    <th>Quantità venduta</th>
+                    <th>Prezzo singolo</th>
+                    <th>Profitto</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% if vendite %}
+                    {% for vendita in vendite %}
+                        <tr>
+                            <td>{{ vendita.titolo }}</td>
+                            <td>{{ vendita.quantita_venduta }}</td>
+                            <td>€ {{ vendita.prezzo_singolo|floatformat:2 }}</td>
+                            <td>€ {{ vendita.profitto|floatformat:2 }}</td>
+                        </tr>
+                    {% endfor %}
+                    <tr>
+                        <td colspan="3"><strong>Profitto totale</strong></td>
+                        <td><strong>€ {{ profitto_totale|floatformat:2 }}</strong></td>
+                    </tr>
+                {% else %}
+                    <tr><td colspan="4">Nessuna vendita effettuata.</td></tr>
+                {% endif %}
+            </tbody>
+        </table>
+    </div>
+{% endblock %}

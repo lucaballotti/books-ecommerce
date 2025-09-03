@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block load_css %}
+    <link rel="stylesheet" href="{% static 'modifica_profilo/modifica_profilo.css' %}">
+{% endblock %}
+
+{% block content %}
+    <h2>Modifica Profilo {{ request.user.username }}</h2>
+    <form method="POST" enctype="multipart/form-data" class="modifica-profilo-form">
+        {% csrf_token %}
+        {{ form.non_field_errors }}
+        {{ form.as_p }}
+        <button type="submit">Conferma</button>
+    </form>
+{% endblock %}

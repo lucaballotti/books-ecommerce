@@ -1,0 +1,35 @@
+.card-prezzo-elimina {
+    display: flex;
+    align-items: center; 
+    justify-content: space-between;
+    margin-top: 0.5rem;
+}
+
+.card-prezzo-elimina .btn-danger {
+    margin-left: 1rem;
+    margin-top: 0.15rem;     
+    padding: 0.5rem 1.3rem;   
+    font-size: 1em;          
+    font-weight: 600;
+    border-radius: 8px;
+    line-height: 1.2;
+    display: flex;
+    align-items: center;
+}
+
+.quantita-wrapper {
+    border: 1px solid #1a1a1a;
+    border-radius: 8px;
+    padding: 0.3em 0.3em 0.3em 0.7em; /* top right bottom left */
+    display: inline-flex;
+    align-items: center;
+    background: #fff;
+    width: fit-content;
+    gap: 0.3em;
+}
+
+.centra-quantita {
+    display: flex;
+    justify-content: center;
+    width: 100%;
+}

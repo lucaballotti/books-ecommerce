@@ -1,0 +1,115 @@
+body {
+    min-height: 100vh;
+}
+
+.filter-container {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    border-radius: 15px;
+    padding: 1.5rem; 
+    box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+    color: white;
+    margin-bottom: 3rem; 
+    max-width: 800px; 
+    margin-top: 1rem; 
+}
+
+.filter-card {
+    background: rgba(255,255,255,0.1);
+    backdrop-filter: blur(10px);
+    border-radius: 10px;
+    padding: 1rem;
+    margin-bottom: 0.8rem;
+    border: 1px solid rgba(255,255,255,0.2);
+}
+
+.filter-title {
+    font-weight: 600;
+    margin-bottom: 0.8rem; 
+    color: #fff;
+    text-align: center;
+    font-size: 1.5rem; 
+}
+
+.form-label {
+    color: #f8f9fa;
+    font-weight: 500;
+    margin-bottom: 0.4rem;
+    font-size: 0.9rem; 
+}
+
+.form-control, .form-select {
+    background: rgba(255,255,255,0.9);
+    border: none;
+    border-radius: 8px;
+    padding: 0.6rem; 
+    font-size: 0.9rem; 
+    transition: all 0.3s ease;
+}
+
+.form-control:focus, .form-select:focus {
+    background: white;
+    box-shadow: 0 0 0 3px rgba(255,255,255,0.3);
+    border: none;
+}
+
+.btn-apply {
+    background: linear-gradient(45deg, #28a745, #20c997);
+    border: none;
+    border-radius: 25px;
+    padding: 0.6rem 1.5rem;
+    font-weight: 600;
+    font-size: 1rem;
+    color: white;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(40, 167, 69, 0.4);
+}
+
+.btn-apply:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(40, 167, 69, 0.6);
+    background: linear-gradient(45deg, #218838, #1dc498);
+}
+
+.btn-back {
+    background: rgba(255,255,255,0.2);
+    border: 1px solid rgba(255,255,255,0.3);
+    border-radius: 20px;
+    color: white;
+    padding: 0.4rem 1.2rem; 
+    transition: all 0.3s ease;
+    font-size: 0.9rem;
+}
+
+.btn-back:hover {
+    background: rgba(255,255,255,0.3);
+    color: white;
+    transform: translateY(-1px);
+}
+
+.price-inputs {
+    display: flex;
+    gap: 0.8rem; 
+    align-items: center;
+}
+
+.price-separator {
+    color: white;
+    font-weight: bold;
+    margin: 0 0.3rem; 
+}
+
+@media (max-width: 768px) {
+    .price-inputs {
+        flex-direction: column;
+        gap: 0.5rem;
+    }
+    .price-separator {
+        display: none;
+    }
+    
+    .filter-container {
+        padding: 1rem;
+        margin: 0.5rem; 
+        margin-bottom: 2rem;
+    }
+}

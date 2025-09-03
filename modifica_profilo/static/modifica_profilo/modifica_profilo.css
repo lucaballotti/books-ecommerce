@@ -1,0 +1,107 @@
+form.modifica-profilo-form {
+    background-color: white;
+    padding: 1rem 1.5rem;
+    border-radius: 10px;
+    box-shadow: 0 0 12px rgba(0, 0, 0, 0.08);
+    width: 100%;
+    max-width: 400px;
+    margin: 2.5em auto 4em auto;
+    display: flex;
+    flex-direction: column;
+}
+
+.modifica-profilo-form label {
+    font-weight: 600;         
+    color: #1a1a1a;
+    display: block;    
+    margin: 0;
+    padding: 0;
+    font-size: 1em;
+    line-height: 1.1;
+}
+
+.modifica-profilo-form input[type="text"],
+.modifica-profilo-form input[type="email"],
+.modifica-profilo-form input[type="password"],
+.modifica-profilo-form input[type="file"],
+.modifica-profilo-form select {
+    width: 100%;
+    padding: 0.6em 0.8em;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    font-size: 1em;
+    background: #f9f9f9;
+    transition: border-color 0.2s;
+    margin: 0;
+}
+
+.modifica-profilo-form input[type="text"]:focus,
+.modifica-profilo-form input[type="email"]:focus,
+.modifica-profilo-form input[type="password"]:focus,
+.modifica-profilo-form input[type="file"]:focus,
+.modifica-profilo-form select:focus {
+    border-color: #007bff;
+    outline: none;
+}
+
+.modifica-profilo-form button[type="submit"] {
+    background: #007bff;
+    color: #fff;
+    border: none;
+    padding: 0.7em 1.5em;
+    border-radius: 5px;
+    font-size: 1em;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background 0.2s;
+    width: 100%;
+}
+
+.modifica-profilo-form button[type="submit"]:hover {
+    background: #0056b3;
+}
+
+h2 {
+    text-align: center;
+    margin-bottom: 0.8rem;
+    color: #333;
+    font-size: 1.5rem;
+}
+
+.modifica-profilo-form > div {
+    margin-bottom: 1em;      /* Spazio tra i blocchi campo */
+}
+
+.errorlist {
+    color: red;
+    font-size: 0.85rem;
+    margin-top: 0.2rem;
+}
+
+main, .main-content, section {
+    padding-bottom: 350px; /* usa l'altezza del tuo footer */
+    background: transparent;
+}
+
+body {
+  background-image: 
+    linear-gradient(rgba(255, 255, 255, 0.75), rgba(255, 255, 255, 0.75)), 
+    url('/static/homepage/images/book_background.jpg');
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    overflow-y: auto;
+}
+
+.profile-dropdown form.logout-form > div {
+    margin-bottom: 0 !important;
+}
+.profile-dropdown form.logout-form {
+    margin: 0 !important;
+    padding: 0 !important;
+}
+
+.profile-dropdown form.logout-form button,
+.profile-dropdown #dropdown-logout-btn {
+    border-radius: 0 !important;
+}

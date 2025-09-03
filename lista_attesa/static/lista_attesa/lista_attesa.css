@@ -1,0 +1,17 @@
+.btn-rimuovi-lista {
+    font-size: 1rem;
+    padding: 0.4rem 1rem;
+}
+
+#tabella-carrello tbody tr td {
+    font-weight: normal !important;
+}
+
+#tabella-carrello tbody tr:last-child td {
+    background: #fff !important;
+}
+
+.table-responsive {
+    max-height: 450px;  
+    overflow-y: auto;
+}

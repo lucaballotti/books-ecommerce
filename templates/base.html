@@ -1,0 +1,94 @@
+{% load static %}
+{% load catalogo_extras %}
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <title>Libreria Ballotti</title>
+        <link rel="stylesheet" href="{% static 'css/base.css' %}">
+        {% block load_css %}
+        {% endblock %}
+    </head>
+    <body>
+        <header>
+            <nav>
+                <div class="nav-left">
+                    <a href="{% url 'homepage' %}" class="header-navbar">Home</a>
+                    <a href="{% url 'catalogo' %}" class="header-navbar">Catalogo</a>
+                    <a href="{% url 'contatti' %}" class="header-navbar">Contatti</a>
+                    {% if user.is_authenticated %}
+                    <a href="{% url 'lista_attesa' %}" class="header-navbar">Lista di attesa</a>
+                        {% if user.user_type == 'fornitore' %}
+                            <a href="{% url 'inserisci_annuncio' %}" class="header-navbar">Inserisci annuncio</a>
+                            <a href="{% url 'miei_annunci' %}" class="header-navbar">I miei annunci</a>
+                            <a href="{% url 'mie_vendite' %}" class="header-navbar">Le mie vendite</a>
+                        {% endif %}
+                    {% endif %}
+                </div>
+                <div class="nav-right">
+                    {% if user.is_authenticated %}
+                        <a href="{% url 'acquisti' %}" aria-label="Carrello" class="cart-wrapper">
+                            <span class="cart-icon">🛒</span>
+                            <span class="cart-badge" id="cart-badge">{{ carrello_totale }}</span>
+                        </a>
+                        <div class="profile-menu-wrapper">
+                            <button class="profile-pic-btn">
+                                {% if user.profile_picture %}
+                                    <img src="{{ user.profile_picture.url }}" alt="Foto profilo" class="profile-pic">
+                                {% else %}
+                                    <img src="{% static 'images/default_profile_picture.png' %}" alt="Foto profilo" class="profile-pic">
+                                {% endif %}
+                            </button>
+                           <div class="profile-dropdown">
+                                <a href="{% url 'modifica_profilo' user.username %}" class="profile-dropdown-link">Modifica profilo</a>
+                                <a href="{% url 'gestisci_bilancio' %}" class="profile-dropdown-link">Gestisci bilancio</a>
+                                <form action="{% url 'logout' %}" method="post" class="logout-form">
+                                    {% csrf_token %}
+                                    <button type="submit" id="dropdown-logout-btn">Logout</button>
+                                </form>
+                            </div>
+                        </div>
+                    {% else %}
+                        <a href="{% url 'login' %}" class="login-button">Login</a>
+                        <a href="{% url 'signup' %}" class="signup-button">Sign Up</a>
+                    {% endif %}
+                </div>
+            </nav>
+        </header>
+        {% if messages %}
+            <div class="container mt-3">
+                {% for message in messages %}
+                    <div class="alert {% if message.tags == 'success' %}alert-success ordine-successo{% elif message.tags == 'error' %}alert-danger ordine-errore{% endif %}" role="alert">
+                        {{ message }}
+                    </div>
+                {% endfor %}
+            </div>
+        {% endif %}
+        <main>
+            <section id="background-section" class="main-content">
+                {% block content %}
+                {% endblock %}
+            </section>
+        </main>
+        <footer>
+            <p>&copy; 2025 Libreria Ballotti. Tutti i diritti riservati.</p>
+        </footer>
+        <script>
+            document.addEventListener('DOMContentLoaded', function() {
+                const wrapper = document.querySelector('.profile-menu-wrapper');
+                if (wrapper) {
+                    const btn = wrapper.querySelector('.profile-pic-btn');
+                    btn.addEventListener('click', function(e) {
+                        e.preventDefault();
+                        wrapper.classList.toggle('open');
+                    });
+                    document.addEventListener('click', function(e) {
+                        if (!wrapper.contains(e.target)) {
+                            wrapper.classList.remove('open');
+                        }
+                    });
+                }
+            });
+        </script>
+    </body>
+</html>

@@ -1,0 +1,132 @@
+.recensione-card {
+    border: none;
+    border-radius: 15px;
+    overflow: hidden;
+}
+
+.stelle-container {
+    margin: 5px 0 0 0;
+    padding: 5px;
+    background: rgba(255, 193, 7, 0.1);
+    border-radius: 10px;
+}
+
+.stella {
+    font-size: 2.5rem;
+    color: #ddd;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    margin: 0 8px;
+    display: inline-block;
+    transform: scale(1);
+    text-shadow: 1px 1px 2px rgba(0,0,0,0.1);
+}
+
+.stella:hover {
+    transform: scale(1.15);
+    color: #ffc107;
+    text-shadow: 0 0 15px rgba(255, 193, 7, 0.8);
+}
+
+.stella.attiva {
+    color: #ffc107;
+    text-shadow: 0 0 15px rgba(255, 193, 7, 0.8);
+}
+
+.stella i {
+    pointer-events: none;
+}
+
+.valutazione-testo {
+    font-size: 1.1rem;
+    font-weight: bold;
+    color: #495057;
+    min-height: 15px;
+    margin-top: 2px;
+    margin-bottom: 2px;
+}
+
+.valutazione-section {
+    margin-bottom: 10px !important;
+}
+
+.libro-info {
+    border-left: 4px solid #007bff;
+}
+
+.recensione-item:last-child {
+    border-bottom: none !important;
+    margin-bottom: 0 !important;
+    padding-bottom: 0 !important;
+}
+
+.stelle-piccole i {
+    font-size: 1rem;
+}
+
+@keyframes pulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.2); }
+    100% { transform: scale(1); }
+}
+
+.stella:active {
+    animation: pulse 0.2s ease;
+}
+
+@media (max-width: 768px) {
+    .stella {
+        font-size: 2rem;
+        margin: 0 5px;
+    }
+}
+
+.star {
+    color: #ddd;
+    font-size: 1.2rem;
+}
+
+.star.filled {
+    color: #ffc107;
+    text-shadow: 0 0 5px rgba(255, 193, 7, 0.3);
+}
+
+/* Assicurarsi che le stelle siano sempre visibili */
+.stella, .star {
+    z-index: 10;
+    position: relative;
+}
+
+/* REGOLE PER PERMETTERE LO SCROLL */
+html, body {
+    height: auto !important;
+    overflow: visible !important;
+    overflow-y: auto !important;
+}
+
+.container {
+    min-height: auto !important;
+    height: auto !important;
+    overflow: visible !important;
+}
+
+/* Assicurarsi che il contenuto sia scrollabile */
+#content {
+    overflow: visible !important;
+    height: auto !important;
+}
+
+/* Aggiungere padding bottom per evitare che il footer copra il contenuto */
+.container.mt-2.mb-5 {
+    padding-bottom: 100px !important;
+}
+
+body {
+  background-image: 
+    linear-gradient(rgba(255, 255, 255, 0.75), rgba(255, 255, 255, 0.75)), 
+    url('/static/homepage/images/book_background.jpg');
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    overflow-y: auto;
+}

@@ -1,0 +1,169 @@
+{% extends "base.html" %}
+{% load static %}
+{% load catalogo_extras %}
+
+{% block load_css %}
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'css/libri.css' %}">
+    <link rel="stylesheet" href="{% static 'catalogo/catalogo.css' %}">
+    <link rel="stylesheet" href="{% static 'recensioni/recensioni.css' %}">
+{% endblock %}
+
+{% block content %}
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div></div> <!-- Spazio vuoto a sinistra per bilanciare -->
+        <h2 class="mb-0">Catalogo Libri</h2>
+        <a href="{% url 'filtraggio' %}" class="btn btn-primary d-flex align-items-center justify-content-center">
+            <i class="fas fa-filter me-2"></i>Filtra
+        </a>
+    </div>
+    {% if books %}
+        <div class="row justify-content-center g-4">
+            {% for book in books %}
+                <div class="col-12 col-sm-6 col-md-4 col-lg-3">
+                    <div class="card h-100 shadow-sm" data-quantita-disponibile="{{ book.quantita }}">
+                        {% if book.immagine %}
+                            <img src="{{ book.immagine.url }}" class="card-img-top" alt="Copertina di {{ book.titolo }}">
+                        {% else %}
+                            <img src="{% static 'images/default_book_cover.png' %}" class="card-img-top" alt="Nessuna copertina">
+                        {% endif %}
+                        <div class="card-body d-flex flex-column">
+                            <h5 class="card-title fw-bold">{{ book.titolo|default:"Non disponibile" }}</h5>
+                            <p class="card-text mb-1"><strong>Autore:</strong> {{ book.autore|default:"Non disponibile" }}</p>
+                            <p class="card-text mb-1"><strong>Venditore:</strong> {{ book.venditore.username|default:"Non disponibile" }}</p>
+                            <p class="card-text mb-1"><strong>Categoria:</strong> {{ book.categoria|default:"Non disponibile" }}</p>
+                            <p class="card-text mb-1"><strong>Pagine:</strong> {{ book.numero_pagine|default:"Non disponibile" }}</p>
+                            <p class="card-text mb-1"><strong>Quantità disponibile:</strong> {{ book.quantita }}</p>
+                            <p class="card-text mb-1"><strong>Descrizione:</strong>{% if book.descrizione %}
+                                <span class="descrizione-corta d-block">{{ book.descrizione|slice:":70" }}{% if book.descrizione|length > 30 %}...{% endif %}</span>{% if book.descrizione|length > 30 %}
+                                <span class="descrizione-completa d-none">{{ book.descrizione|linebreaksbr }}</span>
+                                <a href="#" class="leggi-di-piu" onclick="toggleDescrizione(this); return false;">Leggi di più</a>
+                                {% endif %}{% else %} Non disponibile{% endif %}
+                            </p>
+                            <div class="mt-auto">
+                                <div class="valutazione text-center mb-2">
+                                    {% with media_val=book.get_media_valutazioni %}
+                                        {% for i in "12345" %}
+                                            {% if forloop.counter <= media_val %}
+                                                <span class="star filled">&#9733;</span>
+                                            {% else %}
+                                                <span class="star">&#9733;</span>
+                                            {% endif %}
+                                        {% endfor %}
+                                        <div class="small text-muted mt-1">
+                                            {{ media_val|floatformat:1 }}/5 ({{ book.numero_recensioni }} recensioni)
+                                        </div>
+                                    {% endwith %}
+                                </div>
+                                {% if user.is_authenticated %}
+                                    <div class="text-center mb-2">
+                                        <a href="{% url 'aggiungi_recensione' book.id %}" class="btn btn-outline-warning btn-sm">
+                                            <i class="fas fa-star me-1"></i>Fornisci recensione
+                                        </a>
+                                    </div>
+                                {% endif %}
+                                <div class="d-flex align-items-center justify-content-between">
+                                    <p class="card-text prezzo mb-0">
+                                        <strong>Prezzo:</strong> {% if book.prezzo %}€ {{ book.prezzo }}{% else %}Non disponibile{% endif %}
+                                    </p>
+                                    {% if user.is_authenticated %}
+                                        {% if book.quantita > 0 %}
+                                            <div class="quantita-wrapper ms-2">
+                                                <span class="me-2 fw-bold" style="min-width:60px;">Quantità</span>
+                                                <button type="button" class="btn btn-outline-secondary btn-sm quantita-minus" onclick="cambiaQuantita(this, -1, '{{ book.id }}')">-</button>
+                                                <span class="quantita-numero mx-2">
+                                                    {{ carrello|dict_get:book.id|default:"0" }}
+                                                </span>
+                                                <button type="button" class="btn btn-outline-secondary btn-sm quantita-plus" onclick="cambiaQuantita(this, 1, '{{ book.id }}')">+</button>
+                                            </div>
+                                        {% else %}
+                                            {% if book.id in libri_in_attesa %}
+                                                <button type="button" class="btn btn-secondary btn-sm ms-2 btn-lista-attesa" disabled>Già in lista di attesa</button>
+                                            {% else %}
+                                                <form action="{% url 'aggiungi_lista_attesa' book.id %}" method="post" class="ms-2">
+                                                    {% csrf_token %}
+                                                    <button type="submit" class="btn btn-primary btn-sm btn-lista-attesa">Metti in lista di attesa</button>
+                                                </form>
+                                            {% endif %}
+                                        {% endif %}
+                                    {% endif %}
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+    {% else %}
+        <p>Non ci sono libri nel catalogo.</p>
+    {% endif %}
+
+    <script>
+        function toggleDescrizione(link) {
+            const card = link.closest('.card');
+            const corta = card.querySelector('.descrizione-corta');
+            const completa = card.querySelector('.descrizione-completa');
+            if (completa.classList.contains('d-none')) {
+                corta.classList.add('d-none');
+                completa.classList.remove('d-none');
+                link.textContent = "Mostra meno";
+            } else {
+                corta.classList.remove('d-none');
+                completa.classList.add('d-none');
+                link.textContent = "Leggi di più";
+            }
+        }
+
+        function cambiaQuantita(btn, delta, bookId) {
+            // Trova la quantità massima disponibile per questo libro
+            const card = btn.closest('.card');
+            const maxQuantita = parseInt(card.getAttribute('data-quantita-disponibile'));
+            const wrapper = btn.closest('.quantita-wrapper');
+            const numeroSpan = wrapper.querySelector('.quantita-numero');
+            let attuale = parseInt(numeroSpan.textContent) || 0;
+            // Se sto aggiungendo e raggiungo il massimo, non faccio nulla
+            if (delta > 0 && attuale >= maxQuantita) return;
+            // Se sto togliendo e sono già a zero, non faccio nulla
+            if (delta < 0 && attuale <= 0) return;
+            fetch("{% url 'aggiorna_carrello' %}", {
+                method: "POST",
+                headers: {
+                    "X-CSRFToken": "{{ csrf_token }}",
+                    "Content-Type": "application/x-www-form-urlencoded"
+                },
+                body: "book_id=" + bookId + "&delta=" + delta
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.ok) {
+                    let nuovaQuantita = data.carrello[bookId] || 0;
+                    // Non superare mai la quantità disponibile
+                    if (nuovaQuantita > maxQuantita) nuovaQuantita = maxQuantita;
+                    numeroSpan.textContent = nuovaQuantita;
+                    aggiornaTabellaCarrello(data.carrello);
+                    aggiornaBadgeCarrello(data.carrello);
+                }
+            });
+        }
+
+        function aggiornaTabellaCarrello(carrello) {
+            fetch("{% url 'catalogo' %}?carrello=1")
+                .then(response => response.text())
+                .then(html => {
+                    const parser = new DOMParser();
+                    const doc = parser.parseFromString(html, 'text/html');
+                    const tabella = doc.getElementById('tabella-carrello');
+                    document.getElementById('tabella-carrello').innerHTML = tabella.innerHTML;
+                });
+        }
+
+        function aggiornaBadgeCarrello(carrello) {
+            let totale = 0;
+            for (let key in carrello) {
+                totale += carrello[key];
+            }
+            document.getElementById('cart-badge').textContent = totale;
+        }
+    </script>
+    
+{% endblock %}

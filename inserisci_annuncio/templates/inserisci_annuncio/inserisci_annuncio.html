@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block load_css %}
+    <link rel="stylesheet" href="{% static 'inserisci_annuncio/inserisci_annuncio.css' %}">
+{% endblock %}
+
+{% block content %}
+    <h2>Inserisci un nuovo libro</h2>
+    <form method="post" enctype="multipart/form-data">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit">Salva</button>
+  </form>
+{% endblock %}
+
+

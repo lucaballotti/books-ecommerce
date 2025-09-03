@@ -1,0 +1,102 @@
+{% extends "base.html" %}
+{% load static %}
+{% load catalogo_extras %}
+
+{% block load_css %}
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'catalogo/catalogo.css' %}">
+    <link rel="stylesheet" href="{% static 'acquisti/acquisti.css' %}">
+{% endblock %}
+
+{% block content %}
+    <h2>Articoli nel carrello</h2>
+    <div class="container mt-5">
+        <table class="table" id="tabella-carrello">
+                <thead>
+                    <tr>
+                        <th>Titolo</th>
+                        <th>Quantità</th>
+                        <th>Prezzo singolo</th>
+                        <th>Prezzo totale</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% if acquisti %}
+                        {% for item in acquisti %}
+                            <tr>
+                                <td>{{ item.titolo }}</td>
+                                <td>
+                                    <div class="quantita-wrapper d-flex align-items-center justify-content-center"
+                                        data-quantita-disponibile="{{ item.quantita_disponibile }}">
+                                        <button type="button" class="btn btn-outline-secondary btn-sm quantita-minus"
+                                            onclick="cambiaQuantitaCarrello(this, -1, '{{ item.book_id }}')">-</button>
+                                        <span class="quantita-numero mx-2">{{ item.quantita }}</span>
+                                        <button type="button" class="btn btn-success btn-sm quantita-plus"
+                                            onclick="cambiaQuantitaCarrello(this, 1, '{{ item.book_id }}')">+</button>
+                                    </div>
+                                </td>
+                                <td>€ {{ item.prezzo_singolo|floatformat:2 }}</td>
+                                <td>€ {{ item.prezzo_tot|floatformat:2 }}</td>
+                            </tr>
+                        {% endfor %}
+                        <tr>
+                            <td colspan="3"><strong>Totale</strong></td>
+                            <td><strong>€ {{ totale|floatformat:2 }}</strong></td>
+                        </tr>
+                    {% else %}
+                        <tr><td colspan="4">Il carrello è vuoto.</td></tr>
+                    {% endif %}
+                </tbody>
+            </table>
+        <div class="d-flex justify-content-between align-items-center mt-4">
+            <div class="bilancio-info fs-4 fw-bold">
+                Bilancio attuale: €{{ bilancio_utente|floatformat:2 }}
+            </div>
+            <form action="{% url 'conferma_ordine' %}" method="post">
+                {% csrf_token %}
+                <button type="submit" class="btn btn-conferma-ordine btn-lg"
+                    {% if not acquisti %}disabled{% endif %}>
+                    Conferma ordine
+                </button>
+            </form>
+        </div>
+    </div>
+    <script>
+        function cambiaQuantitaCarrello(btn, delta, bookId) {
+            const wrapper = btn.closest('.quantita-wrapper');
+            const maxQuantita = parseInt(wrapper.getAttribute('data-quantita-disponibile'));
+            const numeroSpan = wrapper.querySelector('.quantita-numero');
+            let attuale = parseInt(numeroSpan.textContent) || 0;
+            // Blocca se si supera la quantità massima o si va sotto zero
+            if (delta > 0 && attuale >= maxQuantita) return;
+            if (delta < 0 && attuale <= 0) return;
+            fetch("{% url 'aggiorna_carrello' %}", {
+                method: "POST",
+                headers: {
+                    "X-CSRFToken": "{{ csrf_token }}",
+                    "Content-Type": "application/x-www-form-urlencoded"
+                },
+                body: "book_id=" + bookId + "&delta=" + delta
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.ok) {
+                    let nuovaQuantita = data.carrello[bookId] || 0;
+                    // Non superare mai la quantità disponibile
+                    if (nuovaQuantita > maxQuantita) nuovaQuantita = maxQuantita;
+                    numeroSpan.textContent = nuovaQuantita;
+                    aggiornaBadgeCarrello(data.carrello);
+                    location.reload();
+                }
+            });
+        }
+
+        function aggiornaBadgeCarrello(carrello) {
+            let totale = 0;
+            for (let key in carrello) {
+                totale += carrello[key];
+            }
+            document.getElementById('cart-badge').textContent = totale;
+        }
+    </script>
+{% endblock %}
